@@ -6,7 +6,20 @@
 const tintColorLight = '#0a7ea4';
 const tintColorDark = '#fff';
 
-export const Colors = {
+export type ThemeMode = 'light' | 'dark';
+
+export type ThemeColors = {
+  text: string;
+  background: string;
+  tint: string;
+  icon: string;
+  tabIconDefault: string;
+  tabIconSelected: string;
+};
+
+export type ThemeColorName = keyof ThemeColors;
+
+export const Colors: Record<ThemeMode, ThemeColors> = {
   light: {
     text: '#11181C',
     background: '#fff',
