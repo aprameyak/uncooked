@@ -3,7 +3,7 @@ const fetch = require('node-fetch');
 
 const router = express.Router();
 
-const GEMINI_API_URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent';
+const GEMINI_API_URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent';
 
 router.post('/coach', async (req, res) => {
   const { messages } = req.body;
