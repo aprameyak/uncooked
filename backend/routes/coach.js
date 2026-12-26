@@ -6,9 +6,12 @@ const router = express.Router();
 const GEMINI_API_URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent';
 
 router.post('/coach', async (req, res) => {
-  const { messages } = req.body;
+  const { messages } = req.body || {};
   if (!Array.isArray(messages) || messages.length === 0) {
     return res.status(400).json({ error: 'messages must be a non-empty array' });
+  }
+  if (!messages.every((m) => typeof m?.content === 'string')) {
+    return res.status(400).json({ error: 'each message needs a content string' });
   }
   try {
     const userPrompt = messages.map(m => m.content).join('\n');
